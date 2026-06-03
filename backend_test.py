@@ -6,14 +6,15 @@ Tests all API endpoints with validation scenarios and MongoDB persistence
 
 import requests
 import json
+import os
 from pymongo import MongoClient
 from datetime import datetime
 
-# Configuration from .env
-BASE_URL = "https://san-marco-rouen.preview.emergentagent.com"
+# Configuration from .env (with safe defaults for any environment)
+BASE_URL = os.getenv("NEXT_PUBLIC_BASE_URL", "http://localhost:3000")
 API_URL = f"{BASE_URL}/api"
-MONGO_URL = "mongodb://localhost:27017"
-DB_NAME = "sanmarco"
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017")
+DB_NAME = os.getenv("DB_NAME", "sanmarco")
 
 # Test results tracking
 test_results = []
