@@ -101,3 +101,149 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Premium Italian restaurant website for "Ristorante San Marco" in Rouen, France.
+  Deploy-as-is verification pass before going live. The user explicitly asked to verify:
+    1. Reservation form with MongoDB persistence
+    2. All images loading in production
+    3. Mobile layout
+    4. Phone / Google Maps / Instagram links
+    5. SEO + JSON-LD Restaurant schema
+    6. Fix only blocking bugs without changing design
+
+backend:
+  - task: "Health endpoint GET /api"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "GET /api should return {ok:true, service:'Ristorante San Marco API'}. CORS headers set."
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Health endpoint returns correct JSON {ok:true, service:'Ristorante San Marco API'} with CORS headers (Access-Control-Allow-Origin: *). Status 200."
+
+  - task: "POST /api/reservations creates reservation in MongoDB"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: |
+            POST /api/reservations with JSON body { name, email, phone, date, time, guests, notes }.
+            Required: name, phone, date, time, guests. Returns { ok: true, reservation: {...} }
+            with id (uuid), status='pending', createdAt (ISO string). Persists in collection 'reservations'
+            of DB 'sanmarco' (env DB_NAME=sanmarco, MONGO_URL=mongodb://localhost:27017).
+            Validation should reject missing required fields with 400.
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Happy path: Successfully created reservation with UUID (5121136a-92db-4fe9-8686-a274e25b016c), status='pending', ISO createdAt. All fields validated correctly. Validation tests: All 4 scenarios (missing name, date, phone, guests) correctly return 400 with French error message. MongoDB persistence verified: Document found in 'reservations' collection with correct id, status=pending, name=Marco Bianchi."
+
+  - task: "GET /api/reservations returns list"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "GET /api/reservations should return { reservations: [...] } sorted by createdAt desc, limit 50."
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Returns {reservations:[...]} with 1 reservation found. List correctly sorted by createdAt descending. Created reservation found in list by id."
+
+  - task: "POST /api/contact persists messages"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Secondary endpoint, persists to 'messages' collection. Validates name, email, message."
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - Happy path: Successfully created message with UUID (986bcf2e-caa2-4e5f-9855-11692d05a3e4), returns {ok:true, message:{id, name, email, message, createdAt}}. Validation: All 3 scenarios (missing name, email, message) correctly return 400."
+
+  - task: "404 handling for unknown API routes"
+    implemented: true
+    working: true
+    file: "app/api/[[...path]]/route.js"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "GET /api/unknown should return 404 with { error: 'Not found' }."
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED - GET /api/unknown correctly returns 404 status with {error: 'Not found'}."
+
+frontend:
+  - task: "Full landing experience"
+    implemented: true
+    working: "NA"
+    file: "app/page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Frontend not yet validated by automated agent. Visual screenshots from main agent show all sections rendering correctly."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 2
+  run_ui: false
+
+test_plan:
+  current_focus: []
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: |
+        Pre-deployment verification pass for Ristorante San Marco. Please run focused backend tests on:
+          1. GET /api  -> health check, expect 200 + JSON { ok: true }.
+          2. POST /api/reservations  -> create a realistic reservation:
+             { "name": "Marco Bianchi", "email": "marco@example.fr", "phone": "06 12 34 56 78",
+               "date": "2026-07-04", "time": "20:00", "guests": 4, "notes": "Anniversaire" }
+             Expect 200 + { ok: true, reservation: { id, status:'pending', createdAt } }.
+          3. POST /api/reservations with missing required fields (e.g., empty name) -> expect 400.
+          4. GET /api/reservations -> expect 200 + reservations[] including the one just inserted.
+          5. GET /api/unknown -> expect 404.
+        Use NEXT_PUBLIC_BASE_URL from /app/.env as the public base URL, hit `${BASE_URL}/api/...`.
+        Confirm MongoDB persistence by reading docs back via GET /api/reservations after POST.
+    - agent: "testing"
+      message: |
+        ✅ ALL BACKEND TESTS PASSED (11/11)
+        
+        Completed comprehensive backend API testing for pre-deployment verification:
+        
+        1. ✅ Health endpoint (GET /api) - Returns correct JSON with CORS headers
+        2. ✅ Create reservation happy path - UUID generation, status=pending, ISO timestamp, all fields correct
+        3. ✅ Validation (4 scenarios) - Missing name, date, phone, guests all correctly return 400
+        4. ✅ Get reservations list - Sorted by createdAt desc, includes created reservation
+        5. ✅ Contact endpoint - Happy path and validation working correctly
+        6. ✅ Unknown endpoint - Returns 404 with error message
+        7. ✅ MongoDB persistence - Verified document stored correctly in 'reservations' collection
+        
+        All backend APIs are production-ready. No blocking issues found.
