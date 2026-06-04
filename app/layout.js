@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
               '@context': 'https://schema.org',
               '@type': 'Restaurant',
               name: 'Ristorante San Marco',
-              image: 'https://images.pexels.com/photos/14295998/pexels-photo-14295998.jpeg',
+              image: '/restaurant/photo_001.jpg',
               servesCuisine: ['Italian', 'Pizza', 'Pasta'],
               priceRange: '10€ – 20€',
               address: {

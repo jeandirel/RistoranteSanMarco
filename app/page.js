@@ -51,11 +51,12 @@ const NAV_LINKS = [
   { label: 'Menu', id: 'menu' },
   { label: 'Galerie', id: 'galerie' },
   { label: 'Avis', id: 'avis' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Réserver', id: 'reservation' },
 ];
 
 const HERO_IMG =
-  'https://images.pexels.com/photos/14295998/pexels-photo-14295998.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1400&w=2000';
+  '/restaurant/photo_001.jpg';
 
 const STORY_BLOCKS = [
   {
@@ -64,7 +65,7 @@ const STORY_BLOCKS = [
     text:
       "Chaque plat raconte l'histoire d'une recette transmise de génération en génération. Nos pizzas sont cuites au feu de bois, nos pâtes sont préparées chaque matin, et nos sauces mijotent lentement comme en Italie.",
     image:
-      'https://images.pexels.com/photos/27897621/pexels-photo-27897621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_007.jpg',
     align: 'left',
   },
   {
@@ -73,7 +74,7 @@ const STORY_BLOCKS = [
     text:
       "Lumière chaude, nappes blanches, murmures d'amis et de famille. Notre salle au 3 et 5 Rue des Augustins est pensée comme une trattoria romaine, où chaque détail invite à ralentir et à savourer.",
     image:
-      'https://images.pexels.com/photos/29264142/pexels-photo-29264142.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_023.jpg',
     align: 'right',
   },
   {
@@ -82,7 +83,7 @@ const STORY_BLOCKS = [
     text:
       "Farine de blé italien, huile d'olive extra vierge des Pouilles, tomates San Marzano, mozzarella di bufala. Nous sélectionnons rigoureusement nos producteurs pour offrir à chaque assiette l'âme du terroir italien.",
     image:
-      'https://images.pexels.com/photos/6287379/pexels-photo-6287379.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_080.png',
     align: 'left',
   },
 ];
@@ -94,7 +95,7 @@ const SIGNATURES = [
     desc: 'Crème de truffe noire, mozzarella di bufala, parmigiano 24 mois, huile parfumée à la truffe.',
     price: '18€',
     image:
-      'https://images.pexels.com/photos/5903539/pexels-photo-5903539.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_067.jpg',
   },
   {
     cat: 'Pâtes Maison',
@@ -102,7 +103,7 @@ const SIGNATURES = [
     desc: 'Tagliatelles fraîches, crème de parmesan, copeaux de truffe noire et persil plat.',
     price: '19€',
     image:
-      'https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=1200&q=80',
+      '/restaurant/photo_054.jpg',
   },
   {
     cat: 'Dessert',
@@ -110,7 +111,7 @@ const SIGNATURES = [
     desc: 'Recette familiale au mascarpone, café espresso, biscuits savoiardi et cacao amer.',
     price: '8€',
     image:
-      'https://images.pexels.com/photos/29707921/pexels-photo-29707921.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_030.jpg',
   },
   {
     cat: 'Antipasto',
@@ -118,7 +119,7 @@ const SIGNATURES = [
     desc: 'Burrata fraîche des Pouilles, tomates anciennes, basilic, huile d’olive extra vierge.',
     price: '14€',
     image:
-      'https://images.pexels.com/photos/20545314/pexels-photo-20545314.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200',
+      '/restaurant/photo_046.jpg',
   },
 ];
 
@@ -188,15 +189,15 @@ const MENU = {
 };
 
 const GALLERY = [
-  { src: 'https://images.pexels.com/photos/14295998/pexels-photo-14295998.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700', alt: 'Façade du restaurant le soir', span: 'row-span-2' },
-  { src: 'https://images.pexels.com/photos/1850600/pexels-photo-1850600.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Table dressée aux chandelles' },
-  { src: 'https://images.pexels.com/photos/4253127/pexels-photo-4253127.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Plat dressé par le chef' },
-  { src: 'https://images.pexels.com/photos/29707921/pexels-photo-29707921.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700', alt: 'Tiramisu signature', span: 'row-span-2' },
-  { src: 'https://images.pexels.com/photos/29264142/pexels-photo-29264142.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Salle chaleureuse' },
-  { src: 'https://images.pexels.com/photos/5531093/pexels-photo-5531093.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Spaghetti gourmet' },
-  { src: 'https://images.pexels.com/photos/5903539/pexels-photo-5903539.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Préparation pizza' },
-  { src: 'https://images.pexels.com/photos/20545314/pexels-photo-20545314.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=700', alt: 'Ravioli signature', span: 'row-span-2' },
-  { src: 'https://images.pexels.com/photos/6287327/pexels-photo-6287327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700&w=900', alt: 'Pâte fraîche & tomates' },
+  { src: '/restaurant/photo_001.jpg', alt: 'Façade du Ristorante San Marco', span: 'row-span-2' },
+  { src: '/restaurant/photo_023.jpg', alt: 'Salle du restaurant' },
+  { src: '/restaurant/photo_007.jpg', alt: 'Table de pizzas et plats italiens' },
+  { src: '/restaurant/photo_027.jpg', alt: 'Façade du restaurant le soir', span: 'row-span-2' },
+  { src: '/restaurant/photo_085.jpg', alt: 'Salle lumineuse avec fleurs' },
+  { src: '/restaurant/photo_054.jpg', alt: 'Plat de pâtes maison' },
+  { src: '/restaurant/photo_067.jpg', alt: 'Pizza du restaurant' },
+  { src: '/restaurant/photo_090.jpg', alt: 'Salle avec mur de briques', span: 'row-span-2' },
+  { src: '/restaurant/photo_088.jpg', alt: 'Table dressée avec plats italiens' },
 ];
 
 const REVIEWS = [
@@ -310,14 +311,25 @@ const Nav = ({ onReserveClick }) => {
 
           <nav className="hidden lg:flex items-center gap-9">
             {NAV_LINKS.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => go(l.id)}
-                className="relative text-cream/85 hover:text-gold text-[13px] uppercase tracking-[0.22em] transition-colors duration-300 group"
-              >
-                {l.label}
-                <span className="absolute -bottom-1.5 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-500" />
-              </button>
+              l.href ? (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="relative text-cream/85 hover:text-gold text-[13px] uppercase tracking-[0.22em] transition-colors duration-300 group"
+                >
+                  {l.label}
+                  <span className="absolute -bottom-1.5 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-500" />
+                </a>
+              ) : (
+                <button
+                  key={l.id}
+                  onClick={() => go(l.id)}
+                  className="relative text-cream/85 hover:text-gold text-[13px] uppercase tracking-[0.22em] transition-colors duration-300 group"
+                >
+                  {l.label}
+                  <span className="absolute -bottom-1.5 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-500" />
+                </button>
+              )
             ))}
           </nav>
 
@@ -369,15 +381,27 @@ const Nav = ({ onReserveClick }) => {
               className="flex flex-col items-center justify-center h-[80vh] gap-8"
             >
               {NAV_LINKS.map((l) => (
-                <motion.button
-                  key={l.id}
-                  variants={fadeUp}
-                  transition={{ duration: 0.6 }}
-                  onClick={() => go(l.id)}
-                  className="font-serif text-cream text-4xl tracking-wide hover:text-gold transition-colors"
-                >
-                  {l.label}
-                </motion.button>
+                l.href ? (
+                  <motion.a
+                    key={l.href}
+                    variants={fadeUp}
+                    transition={{ duration: 0.6 }}
+                    href={l.href}
+                    className="font-serif text-cream text-4xl tracking-wide hover:text-gold transition-colors"
+                  >
+                    {l.label}
+                  </motion.a>
+                ) : (
+                  <motion.button
+                    key={l.id}
+                    variants={fadeUp}
+                    transition={{ duration: 0.6 }}
+                    onClick={() => go(l.id)}
+                    className="font-serif text-cream text-4xl tracking-wide hover:text-gold transition-colors"
+                  >
+                    {l.label}
+                  </motion.button>
+                )
               ))}
               <motion.a
                 variants={fadeUp}
@@ -1379,13 +1403,19 @@ const Footer = () => {
             <div className="text-gold uppercase tracking-[0.3em] text-[11px] mb-5">Navigation</div>
             <ul className="space-y-3 text-sm text-cream/70 font-light">
               {NAV_LINKS.map((l) => (
-                <li key={l.id}>
-                  <button
-                    onClick={() => document.getElementById(l.id)?.scrollIntoView({ behavior: 'smooth' })}
-                    className="hover:text-gold transition"
-                  >
-                    {l.label}
-                  </button>
+                <li key={l.href || l.id}>
+                  {l.href ? (
+                    <a href={l.href} className="hover:text-gold transition">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => document.getElementById(l.id)?.scrollIntoView({ behavior: 'smooth' })}
+                      className="hover:text-gold transition"
+                    >
+                      {l.label}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
